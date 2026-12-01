@@ -38,6 +38,7 @@
 	whitespace = error-all
 [init]
 	defaultBranch = master
+	defaultObjectFormat = sha256
 [push]
 	useForceIfIncludes = true
 [fetch]
