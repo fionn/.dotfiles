@@ -98,6 +98,14 @@
 	user = "! echo $(git config get user.name) \"<$(git config get user.email)>\""
 [url "https://aur.archlinux.org/"]
 	insteadOf = aur:
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+[url "https://gist.github.com/"]
+	insteadOf = git@gist.github.com:
+[credential "https://github.com"]
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = !gh auth git-credential
 [advice]
 	detachedHead = false
 [filter "spacify"]
