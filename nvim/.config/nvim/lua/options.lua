@@ -136,7 +136,7 @@ vim.api.nvim_create_autocmd("FileType", {
         -- order to reduce our chances of winning the race.
         vim.schedule(function()
             if vim.bo.expandtab then
-                vim.opt_local.listchars:append({tab = "——⇥"})
+                vim.opt_local.listchars:append("tab:——⇥")
             end
         end)
     end
