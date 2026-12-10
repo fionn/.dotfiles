@@ -267,6 +267,7 @@ vim.lsp.config("gopls", {
     },
     capabilities = {
         textDocument = {
+        ---@diagnostic disable-next-line: missing-fields
             semanticTokens = {
                 tokenModifiers = {
                     -- This is the default list of token modifiers, plus
@@ -307,6 +308,7 @@ vim.lsp.enable("cssls")
 vim.lsp.enable("zls")
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
+---@cast capabilities lsp.ClientCapabilities
 capabilities.textDocument.completion.completionItem.snippetSupport = false
 
 vim.lsp.config("*", {

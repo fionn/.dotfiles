@@ -66,13 +66,13 @@ vim.opt.winborder = "rounded"
 vim.opt.pumblend = 8
 vim.opt.pumheight = 40
 
-vim.opt.colorcolumn = {80}
+vim.opt.colorcolumn = {"80"}
 if vim.opt.textwidth:get() == 0 then
     vim.opt_local.textwidth = 80
 end
 
 vim.opt.formatoptions:remove("t")
-vim.opt.formatoptions:append({c = true})
+vim.opt.formatoptions:append("c")
 
 vim.opt.cpoptions:remove("c")
 vim.opt.cpoptions:remove("e")
@@ -118,7 +118,7 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function()
         if vim.opt.textwidth:get() ~= 80
             and vim.deep_equal(vim.opt.colorcolumn:get(), {"80"}) then
-            vim.opt_local.colorcolumn = {vim.opt.textwidth:get()}
+            vim.opt_local.colorcolumn = {tostring(vim.opt.textwidth:get())}
         end
     end
 })
@@ -136,7 +136,7 @@ vim.api.nvim_create_autocmd("FileType", {
         -- order to reduce our chances of winning the race.
         vim.schedule(function()
             if vim.bo.expandtab then
-                vim.opt_local.listchars:append({tab = "——⇥"})
+                vim.opt_local.listchars:append("tab:——⇥")
             end
         end)
     end
