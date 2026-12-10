@@ -7,6 +7,7 @@ vim.cmd.compiler("tex")
 -- non-serious documents (i.e. ones without a Makefile), I generally want to
 -- compile with pdflatex and the source is the document I'm editing, so replace
 -- makeprg to have :make with no arguments compile the current buffer to a PDF.
+---@diagnostic disable-next-line: param-type-mismatch
 if vim.split(vim.opt.makeprg:get(), " ")[1] == "latex" then
     vim.opt_local.makeprg = "pdflatex -no-shell-escape -interaction=nonstopmode %"
 end
