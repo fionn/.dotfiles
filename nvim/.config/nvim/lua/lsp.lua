@@ -267,6 +267,7 @@ vim.lsp.config("gopls", {
     },
     capabilities = {
         textDocument = {
+        ---@diagnostic disable-next-line: missing-fields
             semanticTokens = {
                 tokenModifiers = {
                     -- This is the default list of token modifiers, plus
