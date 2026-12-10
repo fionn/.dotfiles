@@ -162,7 +162,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     group = init_augroup,
     desc = "Highlight on yank",
     callback = function()
-        vim.hl.on_yank({higroup = "Visual"})
+        vim.hl.hl_op({higroup = "Visual"})
     end
 })
 
