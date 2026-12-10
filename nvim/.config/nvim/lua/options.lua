@@ -66,7 +66,7 @@ vim.opt.winborder = "rounded"
 vim.opt.pumblend = 8
 vim.opt.pumheight = 40
 
-vim.opt.colorcolumn = {80}
+vim.opt.colorcolumn = {"80"}
 if vim.opt.textwidth:get() == 0 then
     vim.opt_local.textwidth = 80
 end
@@ -118,7 +118,7 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function()
         if vim.opt.textwidth:get() ~= 80
             and vim.deep_equal(vim.opt.colorcolumn:get(), {"80"}) then
-            vim.opt_local.colorcolumn = {vim.opt.textwidth:get()}
+            vim.opt_local.colorcolumn = {tostring(vim.opt.textwidth:get())}
         end
     end
 })
