@@ -1,7 +1,4 @@
 vim.filetype.add {
-    filename = {
-        ["osquery.conf"] = "jsonc",
-    },
     pattern = {
         ["${XDG_STATE_HOME}/zsh/history"] = "zsh",
         ["${XDG_CONFIG_HOME}/argocd/config"] = "yaml",
