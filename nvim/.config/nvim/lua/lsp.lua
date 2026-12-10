@@ -307,6 +307,7 @@ vim.lsp.enable("cssls")
 vim.lsp.enable("zls")
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
+---@cast capabilities lsp.ClientCapabilities
 capabilities.textDocument.completion.completionItem.snippetSupport = false
 
 vim.lsp.config("*", {
