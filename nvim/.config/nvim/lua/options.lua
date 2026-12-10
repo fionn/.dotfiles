@@ -72,7 +72,7 @@ if vim.opt.textwidth:get() == 0 then
 end
 
 vim.opt.formatoptions:remove("t")
-vim.opt.formatoptions:append({c = true})
+vim.opt.formatoptions:append("c")
 
 vim.opt.cpoptions:remove("c")
 vim.opt.cpoptions:remove("e")
