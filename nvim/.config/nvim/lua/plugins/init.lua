@@ -14,6 +14,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
     end
 })
 
+vim.opt.packlockfile = vim.fs.joinpath(vim.fn.stdpath("data"), "nvim-pack-lock.json")
+
 vim.pack.add({
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/nvim-treesitter/nvim-treesitter",
