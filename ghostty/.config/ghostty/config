@@ -25,6 +25,7 @@ theme = fterm
 unfocused-split-opacity = 0.85
 
 clipboard-write-limit-bytes = 0
+image-storage-limit = 0
 
 keybind = alt+left=goto_split:left
 keybind = alt+down=goto_split:down
