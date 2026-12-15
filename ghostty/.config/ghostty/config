@@ -24,6 +24,8 @@ bold-color = bright
 theme = fterm
 unfocused-split-opacity = 0.85
 
+clipboard-write-limit-bytes = 0
+
 keybind = alt+left=goto_split:left
 keybind = alt+down=goto_split:down
 keybind = alt+up=goto_split:up
