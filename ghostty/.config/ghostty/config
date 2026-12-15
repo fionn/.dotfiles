@@ -51,3 +51,4 @@ bell-features = no-title
 macos-titlebar-proxy-icon = hidden
 macos-option-as-alt = left
 macos-secure-input-indication = false
+macos-applescript = false
