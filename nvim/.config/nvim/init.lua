@@ -72,6 +72,10 @@ vim.keymap.set("n", "<leader>lq", vim.diagnostic.setqflist, {desc = "List diagno
 vim.keymap.set("n", "<leader>nr", toggle_relative_numbers, {desc = "Toggle relative numbers"})
 vim.keymap.set("n", "<leader>x", ":!chmod +x %<CR>", {desc = "Set executable bit", silent = true})
 
+vim.keymap.set("n", "<C-[>", function()
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor") , 0, -1)
+end, {desc = "Clear multicursors"})
+
 vim.api.nvim_create_user_command("W", "w", {})
 vim.api.nvim_create_user_command("Q", "q", {})
 vim.api.nvim_create_user_command("Wq", "wq", {})
