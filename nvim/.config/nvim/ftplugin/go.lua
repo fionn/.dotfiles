@@ -15,3 +15,4 @@ vim.api.nvim_create_user_command("GoAddTags", add_struct_tags, {desc = "Add stru
 
 vim.opt_local.colorcolumn = {"80", "100"}
 vim.opt_local.formatoptions:append("ro/")
+vim.opt_local.spelloptions:append("camel")
