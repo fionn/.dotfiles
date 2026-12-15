@@ -111,11 +111,14 @@ vim.keymap.set({"n", "x", "o"}, "[M", move.previous_end("@function.outer"), {des
 vim.keymap.set({"n", "x", "o"}, "]o", move.next_start({"@loop.inner", "@loop.outer"}), {desc = "Next @loop start"})
 vim.keymap.set({"n", "x", "o"}, "]z", move.next_start("@fold", "folds"), {desc = "Next @fold"})
 
+-- Ensure diff parser is installed for syntax highlighting in nvim-pack hover.
+local ts = require("nvim-treesitter")
+ts.install({"diff"})
+
 vim.api.nvim_create_autocmd("FileType", {
     desc = "Start Treesitter",
     group = vim.api.nvim_create_augroup("TreeSitter", {}),
     callback = function(event)
-        local ts = require("nvim-treesitter")
         local language = vim.treesitter.language.get_lang(event.match)
 
         if not vim.list_contains(ts.get_available(), language) then
