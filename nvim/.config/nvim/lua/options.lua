@@ -131,7 +131,7 @@ vim.api.nvim_create_autocmd("FileType", {
     group = "options",
     desc = "Show tabs when the filetype expects them expanded",
     callback = function()
-        local ignore_fts = {"gitcommit", "diff", "log"}
+        local ignore_fts = {"cmp_menu", "gitcommit", "diff", "log"}
         if not vim.bo.modifiable or vim.list_contains(ignore_fts, vim.bo.filetype) then
             return
         end
