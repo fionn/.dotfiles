@@ -43,6 +43,7 @@ vim.pack.add({
     "https://github.com/fionn/cmp-git-trailers",
     "https://github.com/fionn/cmp-github",
     "https://github.com/fionn/vim-abp",
+    "https://github.com/fionn/vim-govet",
     "https://github.com/fionn/baseline"
 })
 
