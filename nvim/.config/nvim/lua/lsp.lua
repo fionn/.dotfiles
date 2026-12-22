@@ -132,6 +132,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 })
 
+local hover = vim.lsp.buf.hover
+---@diagnostic disable-next-line: duplicate-set-field
+vim.lsp.buf.hover = function()
+    return hover({max_width = 100})
+end
+
 vim.lsp.enable("pylsp")
 vim.lsp.config("pylsp", {
     -- TODO: configure this.
