@@ -1,4 +1,7 @@
 vim.filetype.add {
+    extension = {
+        sb = "scheme"
+    },
     pattern = {
         ["${XDG_STATE_HOME}/zsh/history"] = "zsh",
         ["playbook%.ya?ml"] = "yaml.ansible",
