@@ -1,4 +1,5 @@
 [user]
+	useConfigOnly = true
 	name = Fionn Fitzmaurice
 	email = git@fionn.computer
 	signingKey = ~/.ssh/id_ed25519
