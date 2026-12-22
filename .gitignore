@@ -1,4 +1,4 @@
 *.jpg
 *.swp
 spell/
-work.gitconfig
+*.gitconfig
