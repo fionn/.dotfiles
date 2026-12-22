@@ -80,7 +80,6 @@
 [blame]
 	coloring = repeatedLines
 	showEmail = true
-	ignoreRevsFile = :(optional).git-blame-ignore-revs
 	markUnblamableLines = true
 	markIgnoredLines = true
 [alias]
