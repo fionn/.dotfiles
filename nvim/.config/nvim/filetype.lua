@@ -1,5 +1,6 @@
 vim.filetype.add {
     extension = {
+        gitconfig = "gitconfig",
         sb = "scheme"
     },
     pattern = {
