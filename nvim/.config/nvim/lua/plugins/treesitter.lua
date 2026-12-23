@@ -113,7 +113,7 @@ vim.keymap.set({"n", "x", "o"}, "]z", move.next_start("@fold", "folds"), {desc =
 
 -- Ensure diff parser is installed for syntax highlighting in nvim-pack hover.
 local ts = require("nvim-treesitter")
-ts.install({"diff"})
+ts.install({"diff", "comment"})
 
 vim.api.nvim_create_autocmd("FileType", {
     desc = "Start Treesitter",
