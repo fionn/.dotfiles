@@ -187,7 +187,7 @@ cmp.setup.filetype("lua", {
 cmp.setup.filetype("gitcommit", {
     ---@type cmp.SourceConfig[]
     sources = cmp.config.sources {
-        {name = "git", keyword_length = 4},
+        {name = "git", keyword_length = 4, option = {hash_length = 7}},
         {name = "git_trailers"},
         {name = "github"},
         {name = "buffer", keyword_length = 2}
