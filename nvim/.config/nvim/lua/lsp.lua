@@ -297,21 +297,23 @@ vim.lsp.config("terraformls", {
     }
 })
 
-vim.lsp.enable("ansiblels")
-vim.lsp.enable("bashls")
-vim.lsp.enable("golangci_lint_ls")
-vim.lsp.enable("hls")
-vim.lsp.enable("clangd")
-vim.lsp.enable("rust_analyzer")
-vim.lsp.enable("tflint")
-vim.lsp.enable("marksman")
-vim.lsp.enable("yamlls")
-vim.lsp.enable("tsc")
-vim.lsp.enable("zizmor")
-vim.lsp.enable("jsonls")
-vim.lsp.enable("html")
-vim.lsp.enable("cssls")
-vim.lsp.enable("zls")
+vim.lsp.enable({
+    "ansiblels",
+    "bashls",
+    "golangci_lint_ls",
+    "hls",
+    "clangd",
+    "rust_analyzer",
+    "tflint",
+    "marksman",
+    "yamlls",
+    "tsc",
+    "zizmor",
+    "jsonls",
+    "html",
+    "cssls",
+    "zls"
+})
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 ---@cast capabilities lsp.ClientCapabilities
