@@ -119,6 +119,8 @@ if [[ -v HOMEBREW_PREFIX ]]; then
     hash tofu 2>/dev/null && complete -o nospace -C "$(command -v tofu)" tofu
 fi
 
+hash -d spell=~/.local/share/nvim/site/spell
+
 [[ -f $HOME/.bash_aliases ]] && . $HOME/.bash_aliases
 [[ -f $HOME/.jobrc ]] && . $HOME/.jobrc
 
