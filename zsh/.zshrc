@@ -97,6 +97,7 @@ export GOPATH="$XDG_DATA_HOME/go"
 
 [[ -d "$XDG_STATE_HOME/python" ]] || mkdir -p "$XDG_STATE_HOME/python"
 export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+export PIP_REQUIRE_VIRTUALENV=true
 
 typeset -gU PATH path
 path=("$path[@]" "$HOME/bin" "$HOME/.cargo/bin" "$GOPATH/bin")

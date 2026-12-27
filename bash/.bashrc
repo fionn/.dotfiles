@@ -45,6 +45,8 @@ export HISTTIMEFORMAT="%F %T "
 
 export PATH=$PATH:$HOME/bin
 
+export PIP_REQUIRE_VIRTUALENV=true
+
 export GOPATH=$HOME/.local/share/go
 
 export GPG_TTY="$(tty)"
