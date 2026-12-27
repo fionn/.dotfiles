@@ -20,7 +20,7 @@ stty -ixon
 function __tf_prompt {
     [[ -d .terraform/ && -r .terraform/environment ]] || return
     local -r workspace="$(< .terraform/environment)"
-    echo " ($workspace)"
+    echo -n " ($workspace)"
 }
 
 PS1='[\u@\h \W]\$ '

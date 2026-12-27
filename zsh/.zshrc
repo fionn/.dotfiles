@@ -48,7 +48,7 @@ zstyle ":vcs_info:git:*" patch-format " (%10>...>%p%<< %n/%a applied)"
 function __tf_prompt {
     [[ -d .terraform/ && -r .terraform/environment ]] || return
     local -r workspace="$(< .terraform/environment)"
-    echo " ($workspace)"
+    echo -n " ($workspace)"
 }
 
 prompt="[%B%n@%m%b %1~\$(__tf_prompt)\$vcs_info_msg_0_]%# "
