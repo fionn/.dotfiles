@@ -31,6 +31,7 @@ autoload -Uz chpwd_recent_dirs cdr add-zsh-hook && add-zsh-hook chpwd chpwd_rece
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 autoload edit-command-line && zle -N edit-command-line
 
+[[ "$OSTYPE" =~ "^darwin" ]] && export HELPDIR="/usr/share/zsh/$ZSH_VERSION/help"
 unalias run-help 2>/dev/null
 autoload run-help
 alias help=run-help
