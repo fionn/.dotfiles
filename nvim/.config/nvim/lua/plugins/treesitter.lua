@@ -120,6 +120,7 @@ vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("TreeSitter", {}),
     callback = function(event)
         local language = vim.treesitter.language.get_lang(event.match)
+        if language == nil then return end
 
         if not vim.list_contains(ts.get_available(), language) then
             return
@@ -127,8 +128,9 @@ vim.api.nvim_create_autocmd("FileType", {
 
         ts.install(language):wait()
 
-        local no_indent = {"python", "gitconfig", "zig", "zsh"}
-        if not vim.list_contains(no_indent, event.match) then
+        local no_indent = {"python", "zig"}
+        if not vim.list_contains(no_indent, event.match)
+           and vim.treesitter.query.get(language, "indents") ~= nil then
             vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end
 
@@ -143,7 +145,9 @@ vim.api.nvim_create_autocmd("FileType", {
             return
         end
 
-        vim.wo.foldmethod = "expr"
-        vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        if vim.treesitter.query.get(language, "folds") ~= nil then
+            vim.wo.foldmethod = "expr"
+            vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        end
     end
 })
