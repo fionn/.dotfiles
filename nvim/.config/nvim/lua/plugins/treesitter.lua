@@ -139,11 +139,7 @@ vim.api.nvim_create_autocmd("FileType", {
             return
         end
 
-        local status, err = pcall(vim.treesitter.start, event.buf, language)
-        if not status and err then
-            vim.notify(err, vim.log.levels.WARN)
-            return
-        end
+        vim.treesitter.start(event.buf, language)
 
         if vim.treesitter.query.get(language, "folds") ~= nil then
             vim.wo.foldmethod = "expr"
