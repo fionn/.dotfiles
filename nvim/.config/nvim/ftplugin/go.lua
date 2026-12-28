@@ -3,6 +3,7 @@ local function add_struct_tags()
         context = {
             diagnostics = {},
             only = {"refactor.rewrite"},
+            triggerKind = 1
         },
         filter = function(action, _)
             return action.kind == "refactor.rewrite.addTags"
