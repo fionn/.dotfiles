@@ -147,7 +147,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
         if vim.treesitter.query.get(language, "folds") ~= nil then
             vim.wo.foldmethod = "expr"
-            vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            vim.wo.foldexpr = vim.treesitter.foldexpr
         end
     end
 })
