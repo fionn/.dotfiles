@@ -131,7 +131,7 @@ vim.api.nvim_create_autocmd("FileType", {
         local no_indent = {"python", "zig"}
         if not vim.list_contains(no_indent, event.match)
            and vim.treesitter.query.get(language, "indents") ~= nil then
-            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            vim.bo.indentexpr = ts.indentexpr
         end
 
         local no_hl = {"gitcommit", "gitrebase", "diff"}
