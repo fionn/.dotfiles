@@ -40,7 +40,7 @@ end
 
 ---@param text string
 ---@param max_length integer
----@return string
+---@return string truncated_text
 ---@nodiscard
 local function truncate(text, max_length)
     if text and text:len() > max_length then

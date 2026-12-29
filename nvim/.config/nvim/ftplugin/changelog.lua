@@ -1,4 +1,6 @@
----@return string?
+-- Returns the current Git user identity in "name <email>" format.
+---@return string? identity
+---@nodiscard
 local function get_identity()
     local out = vim.system({"git", "var", "GIT_AUTHOR_IDENT"}, {text = true}):wait(1000)
     if out.code ~= 0 then
