@@ -109,6 +109,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
+    desc = "Force LSP to override omnifunc",
+    group = vim.api.nvim_create_augroup("lsp_omni", {}),
+    callback = function(ev)
+        local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+        if client:supports_method("textDocument/completion") then
+            vim.opt_local.omnifunc = "v:lua.vim.lsp.omnifunc"
+        end
+    end
+})
+
+vim.api.nvim_create_autocmd("LspAttach", {
     desc = "Workaround for hashicorp/terraform-ls#2039",
     group = vim.api.nvim_create_augroup("terraformls", {}),
     pattern = {"*.tf", "*.tfvars"},

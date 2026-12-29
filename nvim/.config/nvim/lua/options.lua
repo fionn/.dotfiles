@@ -167,14 +167,6 @@ vim.api.nvim_create_autocmd("BufRead", {
     end
 })
 
-vim.api.nvim_create_autocmd("LspAttach", {
-    group = "options",
-    desc = "Force LSP to override omnifunc",
-    callback = function()
-        vim.opt_local.omnifunc = "v:lua.vim.lsp.omnifunc"
-    end
-})
-
 vim.api.nvim_create_autocmd("ModeChanged", {
     group = vim.api.nvim_create_augroup("relative_numbers", {}),
     desc = "Use relative numbers in operator-pending modes",
