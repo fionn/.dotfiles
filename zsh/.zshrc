@@ -100,7 +100,7 @@ export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
 export PIP_REQUIRE_VIRTUALENV=true
 
 typeset -gU PATH path
-path=("$path[@]" "$HOME/bin" "$HOME/.cargo/bin" "$GOPATH/bin")
+path+=("$HOME/bin" "$HOME/.cargo/bin" "$GOPATH/bin")
 
 if [[ -v HOMEBREW_PREFIX ]]; then
     export HOMEBREW_NO_ANALYTICS=1
