@@ -118,8 +118,8 @@ ts.install({"diff", "comment"})
 vim.api.nvim_create_autocmd("FileType", {
     desc = "Start Treesitter",
     group = vim.api.nvim_create_augroup("TreeSitter", {}),
-    callback = function(event)
-        local language = vim.treesitter.language.get_lang(event.match)
+    callback = function(ev)
+        local language = vim.treesitter.language.get_lang(ev.match)
         if language == nil then return end
 
         if not vim.list_contains(ts.get_available(), language) then
@@ -129,21 +129,21 @@ vim.api.nvim_create_autocmd("FileType", {
         ts.install(language):wait()
 
         if vim.treesitter.query.get(language, "folds") ~= nil then
-            vim.wo[event.win][0].foldmethod = "expr"
-            vim.wo[event.win][0].foldexpr = vim.treesitter.foldexpr
+            vim.wo[ev.win][0].foldmethod = "expr"
+            vim.wo[ev.win][0].foldexpr = vim.treesitter.foldexpr
         end
 
         local no_indent = {"python", "zig"}
-        if not vim.list_contains(no_indent, event.match)
+        if not vim.list_contains(no_indent, ev.match)
            and vim.treesitter.query.get(language, "indents") ~= nil then
             vim.bo.indentexpr = ts.indentexpr
         end
 
         local no_hl = {"gitcommit", "gitrebase", "diff"}
-        if vim.list_contains(no_hl, event.match) then
+        if vim.list_contains(no_hl, ev.match) then
             return
         end
 
-        vim.treesitter.start(event.buf, language)
+        vim.treesitter.start(ev.buf, language)
     end
 })
