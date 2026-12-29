@@ -128,6 +128,11 @@ vim.api.nvim_create_autocmd("FileType", {
 
         ts.install(language):wait()
 
+        if vim.treesitter.query.get(language, "folds") ~= nil then
+            vim.wo[event.win][0].foldmethod = "expr"
+            vim.wo[event.win][0].foldexpr = vim.treesitter.foldexpr
+        end
+
         local no_indent = {"python", "zig"}
         if not vim.list_contains(no_indent, event.match)
            and vim.treesitter.query.get(language, "indents") ~= nil then
@@ -140,10 +145,5 @@ vim.api.nvim_create_autocmd("FileType", {
         end
 
         vim.treesitter.start(event.buf, language)
-
-        if vim.treesitter.query.get(language, "folds") ~= nil then
-            vim.wo[event.win][0].foldmethod = "expr"
-            vim.wo[event.win][0].foldexpr = vim.treesitter.foldexpr
-        end
     end
 })
