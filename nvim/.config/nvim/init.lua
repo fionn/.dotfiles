@@ -141,7 +141,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 vim.api.nvim_create_autocmd("TermOpen", {
     group = vim.api.nvim_create_augroup("terminal", {}),
-    desc = "Make the terminal more like a terminal",
+    desc = "Start terminal in insert mode",
     callback = function()
         vim.cmd.startinsert()
     end
