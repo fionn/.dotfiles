@@ -37,24 +37,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("codelens", {}),
     pattern = {"*.go", "go.mod"},
     callback = function(ev)
-        local bufnr = ev.buf
         local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
         if client:supports_method("textDocument/codeLens") then
-            vim.lsp.codelens.enable(true, {bufnr = bufnr})
+            vim.lsp.codelens.enable(true, {bufnr = ev.buf})
             vim.api.nvim_create_autocmd({"BufEnter", "InsertLeave"}, {
                 desc = "Enable codelenses",
                 group = "codelens",
-                buffer = bufnr,
+                buffer = ev.buf,
                 callback = function()
-                    vim.lsp.codelens.enable(true, {bufnr = bufnr})
+                    vim.lsp.codelens.enable(true, {bufnr = ev.buf})
                 end
             })
             vim.api.nvim_create_autocmd("InsertEnter", {
                 desc = "Clear codelenses",
                 group = "codelens",
-                buffer = bufnr,
+                buffer = ev.buf,
                 callback = function()
-                    vim.lsp.codelens.enable(false, {bufnr = bufnr})
+                    vim.lsp.codelens.enable(false, {bufnr = ev.buf})
                 end
             })
         end
