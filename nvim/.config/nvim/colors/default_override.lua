@@ -165,6 +165,8 @@ local highlights = {
     -- gopls is the only language server that sends the "format" modifier token,
     -- so restrict the highlight to Go.
     ["@lsp.mod.format.go"] = {link = "@string.special"},
+    ["@lsp.mod.documentation.lua"] = {link = "PreProc"},
+    ["@lsp.mod.global.lua"] = {link = "Identifier"},
 
     zshKSHFunction = {link = "Function"},
 
