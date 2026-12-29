@@ -129,6 +129,8 @@ local highlights = {
 
     DiagnosticUnnecessary = {undercurl = true},
 
+    DiagnosticOK = {fg = "#93d690"},
+
     ["@branch.gitcommit"] = {link = "gitcommitBranch"},
     ["@comment.error.gitcommit"] = { link = "@none"},
     ["@string.special.path.gitcommit"] = {link = "Constant"},
