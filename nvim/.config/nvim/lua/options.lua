@@ -152,15 +152,6 @@ vim.api.nvim_create_autocmd("BufRead", {
     callback = function()
         if vim.opt.readonly:get() then
             vim.opt_local.modifiable = false
-        end
-    end
-})
-
-vim.api.nvim_create_autocmd("BufRead", {
-    group = "options",
-    desc = "Only set colorcolumn on modifiable buffers",
-    callback = function()
-        if not vim.opt.modifiable:get() then
             vim.opt_local.colorcolumn = ""
         end
     end
