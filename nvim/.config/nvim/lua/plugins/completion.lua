@@ -29,6 +29,15 @@ local kind_icons = {
     TypeParameter = "𝑻"
 }
 
+-- Short names for completion sources.
+local sources = {
+    nvim_lsp = "lsp",
+    nvim_lsp_signature_help = "lsp-sig"
+}
+
+-- Complete in insert and select modes.
+local modes = {"i", "s"}
+
 ---@return boolean
 ---@nodiscard
 local function has_words_before()
@@ -76,19 +85,14 @@ cmp.setup({
     completion = {autocomplete = false},
 
     formatting = {
-        format = function(entry, vim_item)
-            local sources = {
-                nvim_lsp = "lsp",
-                nvim_lsp_signature_help = "lsp-sig"
-            }
-            vim_item.abbr = truncate(vim_item.abbr, 30)
-            vim_item.menu = sources[entry.source.name]
+        format = function(entry, item)
+            item.abbr = truncate(item.abbr, 30)
+            item.menu = sources[entry.source.name]
                             or entry.source.name:gsub("_", "-")
-            vim_item.kind = kind_icons[vim_item.kind] or vim_item.kind
+            item.kind = kind_icons[item.kind] or item.kind
+            item.dup = nil
 
-            vim_item.dup = nil
-
-            return vim_item
+            return item
         end
     },
 
@@ -104,24 +108,20 @@ cmp.setup({
     mapping = cmp.mapping.preset.insert({
         ["<Esc>"] = cmp.mapping.close(),
         ["("] = cmp.mapping(function(_)
-            if cmp.visible() then
-                complete_exact_match()
-            end
+            if cmp.visible() then complete_exact_match() end
             vim.api.nvim_feedkeys("(", "n", false)
-        end, {"i", "s"}),
+        end, modes),
         ["."] = cmp.mapping(function(_)
-            if cmp.visible() then
-                complete_exact_match()
-            end
+            if cmp.visible() then complete_exact_match() end
             vim.api.nvim_feedkeys(".", "n", false)
-        end, {"i", "s"}),
+        end, modes),
         ["<CR>"] = cmp.mapping(function(fallback)
             if cmp.visible() and has_words_before() then
                 complete_exact_match()
             else
                 fallback()
             end
-        end, {"i", "s"}),
+        end, modes),
         ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
                 if #cmp.get_entries() == 1 then
@@ -141,14 +141,14 @@ cmp.setup({
             else
                 fallback()
             end
-        end, {"i", "s"}),
+        end, modes),
         ["<S-Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
                 cmp.select_prev_item()
             else
                 fallback()
             end
-        end, {"i", "s"})
+        end, modes)
     } --[[@as table<string, cmp.Mapping>]]),
 
     sorting = {
