@@ -1,4 +1,4 @@
-syn match gitKeyword "^gpg:"  contained containedin=gitHead skipwhite contains=@NoSpell
+syn match gitKeyword "^gpg:" contained containedin=gitHead skipwhite contains=@NoSpell
 
 syn match gitSignatureGood "^Good \"git\" signature for .*$" contained containedin=gitHead skipwhite contains=@NoSpell
 syn match gitSignatureUndefined "^Good \"git\" signature with .*$" contained containedin=gitHead skipwhite contains=@NoSpell
