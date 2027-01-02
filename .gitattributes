@@ -4,6 +4,7 @@
 **/aerc/*.conf           linguist-language=ini
 **/dunst/dunstrc         linguist-language=ini
 **/environment.d/*.conf  linguist-language=ini
+**/ghostty/config        linguist-language=ini
 **/mypy/config           linguist-language=ini
 **/curl/curlrc           linguist-language=curlrc
 **/fontconfig/fonts.conf linguist-language=xml
