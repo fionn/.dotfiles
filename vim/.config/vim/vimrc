@@ -42,7 +42,6 @@ set splitright
 set wildmode=longest,list,full
 set wildmenu
 set wildignore+=*.swp,*.o,*.aux,*.toc,*.pdf,*.so,*.pyc,*/__pycache__,*/venv
-set tags+=tags;
 
 set undofile
 
